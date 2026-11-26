@@ -108,6 +108,21 @@ export function useAuth(): UseAuthReturn {
     }
   };
 
+  // Same flow as Google: Supabase sends the user to GitHub, then back to /dashboard.
+  const handleGithubLogin = async () => {
+    try {
+      await supabase.auth.signInWithOAuth({
+        provider: "github",
+        options: {
+          redirectTo: `${window.location.origin}/dashboard`,
+        },
+      });
+    } catch (error: any) {
+      setError(error.message);
+      console.error("Error with GitHub login:", error);
+    }
+  };
+
   const handleSignup = async () => {
     clearError();
     try {
@@ -169,6 +184,7 @@ export function useAuth(): UseAuthReturn {
     signOut,
     handleLogin,
     handleGoogleLogin,
+    handleGithubLogin,
     handleSignup,
     setEmail,
     setPassword,
